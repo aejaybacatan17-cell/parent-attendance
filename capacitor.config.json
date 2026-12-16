@@ -1,0 +1,10 @@
+
+{
+  "appId": "ph.ngmnhs.parentattendance",
+  "appName": "Parent Attendance",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  }
+}

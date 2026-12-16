@@ -5,6 +5,6 @@
   "server": {
     "androidScheme": "https",
     "cleartext": false,
-    "allowNavigation": ["attendance-ngmnhs.site.je"]
+    "allowNavigation": ["*"]
   }
 }

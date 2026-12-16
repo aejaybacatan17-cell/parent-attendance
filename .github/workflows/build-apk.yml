@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 20
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -33,10 +33,12 @@ jobs:
       - name: Use our icon as the app icon
         run: |
           RES=android/app/src/main/res
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          if command -v magick >/dev/null; then IM="magick"; else IM="convert"; fi
           rm -rf $RES/mipmap-anydpi-v26
           for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             d=${pair%%:*}; s=${pair##*:}
-            convert www/icon-512.png -resize ${s}x${s} $RES/mipmap-$d/ic_launcher.png
+            $IM www/icon-512.png -resize ${s}x${s} $RES/mipmap-$d/ic_launcher.png
             cp $RES/mipmap-$d/ic_launcher.png $RES/mipmap-$d/ic_launcher_round.png
             cp $RES/mipmap-$d/ic_launcher.png $RES/mipmap-$d/ic_launcher_foreground.png
           done
